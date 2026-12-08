@@ -1,0 +1,22 @@
+{
+  "type": "detection_eval",
+  "model": "indoor",
+  "dataset": "homefire-test",
+  "precision": 0.8438649484623947,
+  "recall": 0.7515598961361083,
+  "f1": 0.7950422173335319,
+  "map50": 0.8171683144113733,
+  "map50_95": 0.5151837950833772,
+  "per_class_map50_95": {
+    "fire": 0.5852613901295737,
+    "smoke": 0.4451062000371809
+  },
+  "size_mb": 22.49,
+  "conf": 0.35,
+  "imgsz": 640,
+  "hardware": "Windows-11-10.0.26200-SP0 device=0",
+  "false_positive_rate": 0.0,
+  "latency_ms": 6.076538461806754,
+  "fps": 164.56737767486578,
+  "negative_images": 13
+}

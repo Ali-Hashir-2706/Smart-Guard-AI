@@ -5,9 +5,10 @@ Fire and smoke detection and monitoring from video files, CCTV streams and webca
 > Experimental supplementary warning system. It does not replace certified fire
 > alarms, smoke detectors or established safety procedures.
 
-**No trained fire/smoke model is included.** Until you train one, the app runs in
-*demo mode*: a colour and motion heuristic that exercises the whole product but
-is not a real detector.
+The trained YOLOv8s fire and smoke model is included at `models/best.pt`. Follow
+[the trained-model setup](#5-run-with-your-trained-model) to use it. When no
+weights are configured, the app starts in demo mode with a colour and motion
+heuristic.
 
 ## Contents
 
@@ -181,8 +182,15 @@ missed fires alongside false alarms, and never report demo-mode numbers.
 
 ## 5. Run with your trained model
 
-Put `best.pt` in a new `models` folder inside the project, install
-`requirements-ml.txt`, then:
+Install `requirements-ml.txt` in your virtual environment and use the included
+`models/best.pt`. To use your own trained weights, set `SMARTGUARD_WEIGHTS` to
+their path. Keep [dataset attribution](models/ATTRIBUTION.md) with the supplied
+checkpoint. The [held-out evaluation](research/results/indoor__homefire-test.json)
+is also available on the System page.
+
+```bash
+python -m pip install -r requirements-ml.txt
+```
 
 | Terminal | Commands |
 |---|---|

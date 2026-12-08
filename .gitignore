@@ -5,9 +5,12 @@ runs/
 .env
 .env.*
 .pytest_cache/
-research/results/
+research/results/*
+!research/results/indoor__homefire-test.json
 research/sources.yaml
 node_modules/
 __pycache__/
 *.pt
+!models/best.pt
 *.mp4
+!/demo_fire.mp4
