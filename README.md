@@ -234,7 +234,7 @@ The yellow demo-mode banner disappears when the real model is loaded.
 | 1. AI detection engine | `smartguard/detection` | YOLO and demo detectors, K-of-M temporal verification, per-camera adaptation | Member 2 |
 | 2. Video and camera integration | `smartguard/video` | File, RTSP/HTTP and webcam input, frame sampling, reconnect, annotated frames | Member 3 |
 | 3. Backend, alerts, database | `smartguard/backend` | FastAPI, sign-in, SQLite events, snapshots, review, CSV report, status | Member 3 |
-| 4. Dashboard | `frontend` | React: monitor, alerts, image analysis, history, system | Member 4 |
+| 4. Dashboard | `frontend` | React: monitor, alerts, image analysis, history, system | Member 1 |
 | Research | `research` | Dataset preparation, training, evaluation | Members 1 and 2 |
 
 Data flow:
