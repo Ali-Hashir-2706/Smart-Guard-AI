@@ -1,0 +1,5 @@
+# Real model: training, evaluation and YOLO inference
+-r requirements.txt
+ultralytics>=8.4
+torch
+torchvision

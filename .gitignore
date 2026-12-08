@@ -1,0 +1,13 @@
+data/
+datasets/
+runs/
+.venv/
+.env
+.env.*
+.pytest_cache/
+research/results/
+research/sources.yaml
+node_modules/
+__pycache__/
+*.pt
+*.mp4

@@ -1,0 +1,40 @@
+# Indoor fire/smoke sources downloaded automatically by research/get_data.py.
+# Keep a source's `license` and `citation`: they are copied to datasets/ATTRIBUTION.md.
+output: ../datasets/prepared
+val_fraction: 0.1
+test_fraction: 0.1
+max_download_gb: 3          # refuse to download anything bigger (a guard against wrong links)
+sources:
+  # Verified: labels are YOLO, class 0 = fire, 1 = smoke (checked on crops of the boxes).
+  - name: homefire
+    description: Home-fire dataset, indoor home fires from surveillance-style video (train + val)
+    archives:
+      - https://github.com/PengBo0/Home-fire-dataset/releases/download/v1.0.0/train.zip
+      - https://github.com/PengBo0/Home-fire-dataset/releases/download/v1.0.0/val.zip
+    map: {0: fire, 1: smoke}
+    license: CC BY-NC 4.0 (non-commercial research use only)
+    noncommercial: true
+    citation: "Peng and Kim, YOLO-HF: Early Detection of Home Fires Using YOLO, IEEE Access 13, 2025, doi:10.1109/ACCESS.2025.3566907"
+
+  # Held out: never used for training or validation. Report your headline numbers on this.
+  - name: homefire_test
+    description: Home-fire test split, kept out of training
+    archives:
+      - https://github.com/PengBo0/Home-fire-dataset/releases/download/v1.0.0/test.zip
+    map: {0: fire, 1: smoke}
+    holdout: true
+    license: CC BY-NC 4.0 (non-commercial research use only)
+    noncommercial: true
+    citation: "Peng and Kim, YOLO-HF: Early Detection of Home Fires Using YOLO, IEEE Access 13, 2025, doi:10.1109/ACCESS.2025.3566907"
+
+  # Not verified: the class order is not stated on the Zenodo page. If the archive has no
+  # class-name file, get_data.py skips this source and tells you how to check and set `map`.
+  - name: indoor_zenodo
+    description: Indoor Fire Smoke dataset (homes, offices, buildings)
+    optional: true
+    archives:
+      - url: https://zenodo.org/records/15826133/files/Indoor%20Fire%20Smoke.zip?download=1
+        md5: 086fbc3b874139276097f4057bc45a3c
+    # map: {0: fire, 1: smoke}      # uncomment after checking with:  python research/get_data.py --preview indoor_zenodo
+    license: CC BY 4.0
+    citation: "Indoor Fire Smoke Dataset, Zenodo, doi:10.5281/zenodo.15826133"

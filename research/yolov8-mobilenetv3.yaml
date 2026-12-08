@@ -1,0 +1,22 @@
+# YOLOv8 head on a MobileNetV3-Small backbone (ImageNet weights are downloaded).
+nc: 2
+backbone:
+  - [-1, 1, TorchVision, [576, mobilenet_v3_small, DEFAULT, True, 2, True]] # 0
+  - [0, 1, Index, [24, 4]]   # 1  stride 8
+  - [0, 1, Index, [48, 9]]   # 2  stride 16
+  - [0, 1, Index, [576, 13]] # 3  stride 32
+  - [-1, 1, SPPF, [256, 5]]  # 4
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 2], 1, Concat, [1]]
+  - [-1, 1, C2f, [128]]      # 7
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 1], 1, Concat, [1]]
+  - [-1, 1, C2f, [64]]       # 10 small objects
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [[-1, 7], 1, Concat, [1]]
+  - [-1, 1, C2f, [128]]      # 13 medium
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [[-1, 4], 1, Concat, [1]]
+  - [-1, 1, C2f, [256]]      # 16 large
+  - [[10, 13, 16], 1, Detect, [nc]]

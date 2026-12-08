@@ -1,0 +1,34 @@
+# Copy to sources.yaml. As written, it needs only D-Fire.
+# ALWAYS open a few label files and confirm which class id means what:
+# a swapped map silently ruins results.
+output: ../datasets/prepared
+val_fraction: 0.1
+test_fraction: 0.1
+sources:
+  - name: dfire
+    images: ../datasets/D-Fire/train/images
+    labels: ../datasets/D-Fire/train/labels
+    map: {0: smoke, 1: fire}
+
+  - name: dfire_test           # held out: never used for training or validation
+    images: ../datasets/D-Fire/test/images
+    labels: ../datasets/D-Fire/test/labels
+    map: {0: smoke, 1: fire}
+    holdout: true
+
+# --- Optional sources: remove the leading "# " to use one ---
+#  - name: fasdd
+#    images: ../datasets/FASDD/images
+#    labels: ../datasets/FASDD/labels
+#    map: {0: fire, 1: smoke}     # verify against the release you download
+#
+#  - name: negatives              # steam, dust, fog, lamps: no fire or smoke
+#    images: ../datasets/negatives/images
+#    negatives: true
+#    group_regex: "^(.*?)_frame"  # frames of one video stay in the same split
+#
+#  - name: local                  # your own site footage, kept out of training
+#    images: ../datasets/local/images
+#    labels: ../datasets/local/labels
+#    map: {0: fire, 1: smoke}
+#    holdout: true

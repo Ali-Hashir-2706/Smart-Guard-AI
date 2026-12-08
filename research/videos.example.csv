@@ -1,0 +1,3 @@
+camera,video,label,onset_s,calibration_video
+kitchen,videos/kitchen_steam.mp4,safe,,videos/kitchen_calibration.mp4
+kitchen,videos/kitchen_fire.mp4,hazard,12.5,videos/kitchen_calibration.mp4
