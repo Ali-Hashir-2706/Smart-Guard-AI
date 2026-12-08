@@ -57,6 +57,15 @@ Stop the app with `Ctrl+C`. Demo mode is not a real fire detector.
 
 ## 2. Get the data (automatic, indoor)
 
+This repository also includes the original Home-fire archives and the prepared
+splits used for the bundled model. To restore these files after cloning, run
+`git lfs pull`, then extract `datasets/homefire-prepared.zip` into `datasets/`.
+This creates `datasets/prepared/data.yaml` for training and
+`datasets/prepared/data_homefire_test.yaml` for held-out evaluation. The original
+archives are under `datasets/_downloads/`. See
+[dataset attribution](datasets/ATTRIBUTION.md) and the
+[original Home-fire repository](https://github.com/PengBo0/Home-fire-dataset).
+
 You do not download anything by hand. One command downloads indoor fire and smoke
 images, checks their labels, removes near-duplicate images and splits them for
 training:
